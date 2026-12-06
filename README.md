@@ -6,23 +6,43 @@ We compare January–June of 2017, 2018, 2025 and 2026 across six communities: r
 
 Top-level comments are classified as **against**, **neutral** or **pro** using Claude labels and a trained text classifier.
 
-## Main notebook
+## Research questions
 
-[Final EDA](notebooks/EDA/top_comments_final_eda_v2.ipynb) contains the analysis, visualizations and conclusions, including changes in stance, community differences, returning accounts, vocabulary and comparisons with public opinion surveys.
+- Did comments about Trump become more critical between his two terms?
+- Did the same users change their views, or did different people join the discussion?
+- Did support decline in the second year of each term?
+- How closely did Reddit opinions follow public approval surveys?
 
-[Claude sample analysis](notebooks/EDA/top_comments_eda.ipynb) checks the labels and estimates overall stance using a random sample of comments.
+## Data and methods
 
-## Data
+The cleaned Reddit dataset contains about 4.5 million comments and 497,000 posts. Reddit records come from Academic Torrents, while public approval data come from Pew Research Center and YouGov.
 
-The [research datasets are available on Google Drive](https://drive.google.com/drive/folders/1flMDxP5v-D4o0eQ_tOnQgoe6fwJBOiRp?usp=sharing). Reddit data come from Academic Torrents; survey data come from Pew Research Center and YouGov.
+We classify top-level comments as **against**, **neutral** or **pro**. Claude labels on a random sample of 2,656 comments are used to estimate overall stance. A trained text classifier provides predictions for about 1.33 million top-level comments, allowing more detailed comparisons across communities, accounts and dates. We check label quality against 500 manually labelled comments.
 
-Keep the downloaded files in `data/`, with the same subfolder structure. The analysis uses cleaned tables in `data/cleaned/`, saved sample labels in `data/top_comments/` and model predictions in `data/stance/student/top_comments_labels.parquet`. Data files are not included in Git because of their size.
+The [research datasets are available on Google Drive](https://drive.google.com/drive/folders/1flMDxP5v-D4o0eQ_tOnQgoe6fwJBOiRp?usp=sharing). Keep the downloaded files in `data/`, with the same subfolder structure. 
+
+## Main findings
+
+Comments about Trump became more critical over time. In the Claude-labelled sample, the share of comments against Trump increased from 69.9% in 2017 to 82.1% in 2026.
+
+Returning users became more critical, while users who appeared only in the second term were more critical still. However, the pattern was not the same everywhere: users with supporter flairs in r/AskTrumpSupporters remained broadly supportive.
+
+Reddit was much more critical of Trump than the public approval surveys suggested. These results describe the selected Reddit communities and should not be treated as representative of the US population.
+
+## Main notebooks
+
+- [Final EDA](notebooks/EDA/top_comments_final_eda_v2.ipynb) — the main analysis, visualizations and conclusions. It covers stance changes, community differences, returning users, vocabulary and comparisons with surveys.
+- [Claude sample analysis](notebooks/EDA/top_comments_eda.ipynb) — manual label checks, Claude label validation and overall stance estimates from a random sample.
+- [Top-level comment labelling](notebooks/EDA/top_comments_labeling.ipynb) — training and evaluating the classifier used for detailed comparisons.
+
 
 ## How to run
 
-The project uses Python and JupyterLab. The final notebook was saved with Python 3.14.2. Dependencies are listed in `requirements.txt`.
+The project uses Python and JupyterLab. Python dependencies are listed in `requirements.txt`.
 
-From the project folder, create an environment and start JupyterLab (Windows):
+1. Download or clone this repository.
+2. Download the datasets and place them in the project's `data/` folder, keeping the expected subfolder structure.
+3. Open a terminal in the project folder and run the following commands on Windows:
 
 ```powershell
 python -m venv .venv
@@ -30,14 +50,14 @@ python -m venv .venv
 .venv\Scripts\jupyter.exe lab
 ```
 
-Open the final EDA notebook, select the environment's Python kernel and run the cells from top to bottom. Use the saved data and labels to reproduce the analysis without retraining the model.
-
-To prepare the survey data from raw files, also install `pyreadstat` and `openpyxl`.
+4. Open `notebooks/EDA/top_comments_final_eda_v2.ipynb`.
+5. Select the Python kernel from the created environment and run the cells from top to bottom.
 
 ## Project structure
 
-- `notebooks/preprocessing/` - data cleaning and preparation.
-- `notebooks/EDA/` - exploratory analysis, model selection and comment classification.
-- `notebooks/supporting_analysis/` - supplementary analysis and data checks.
-- `scripts/` - data extraction, labelling and model inference.
-- `data/` - local datasets, excluded from Git.
+- `notebooks/preprocessing/` - cleaning and preparing Reddit, Pew and YouGov data.
+- `notebooks/EDA/` - exploratory analysis, model selection, comment labelling and final results.
+- `notebooks/supporting_analysis/` - additional exploration and data validation.
+- `scripts/` - scripts for data extraction, combining datasets, labelling, model inference and report figures.
+- `data/` - local datasets and saved labels, excluded from Git.
+- `requirements.txt` - Python dependencies.
