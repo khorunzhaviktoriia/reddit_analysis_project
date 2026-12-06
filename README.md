@@ -34,7 +34,7 @@ Reddit was much more critical of Trump than the public approval surveys suggeste
 - [Final EDA](notebooks/EDA/top_comments_final_eda_v2.ipynb) — the main analysis, visualizations and conclusions. It covers stance changes, community differences, returning users, vocabulary and comparisons with surveys.
 - [Claude sample analysis](notebooks/EDA/top_comments_eda.ipynb) — manual label checks, Claude label validation and overall stance estimates from a random sample.
 - [Top-level comment labelling](notebooks/EDA/top_comments_labeling.ipynb) — training and evaluating the classifier used for detailed comparisons.
-
+- The initial [EDA](notebooks/EDA/eda.ipynb) and [model selection](notebooks/EDA/model_selection.ipynb) notebooks document earlier stages of the research and are retained for methodological transparency.
 
 ## How to run
 
@@ -58,6 +58,10 @@ python -m venv .venv
 - `notebooks/preprocessing/` - cleaning and preparing Reddit, Pew and YouGov data.
 - `notebooks/EDA/` - exploratory analysis, model selection, comment labelling and final results.
 - `notebooks/supporting_analysis/` - additional exploration and data validation.
-- `scripts/` - scripts for data extraction, combining datasets, labelling, model inference and report figures.
+- `scripts/` - supporting scripts grouped by purpose:
+  - `combine_*.py`, `extract_direct_trump_mentions.py` - data extraction and preparation.
+  - `label_stance_part*.py`, `infer_stance.py` - initial stance classification.
+  - `label_top_comments_llm.py`, `top_comments_train_labels.py` - top-level comment labelling.
+  - `report_*.py` - statistical calculations and figure generation for the submitted research report.
 - `data/` - local datasets and saved labels, excluded from Git.
 - `requirements.txt` - Python dependencies.
